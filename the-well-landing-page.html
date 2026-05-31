@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Well — Postpartum Support Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F2EA;
+  --sage: #6B7C5E;
+  --deep: #2D3B28;
+  --terra: #C4724A;
+  --warm-white: #FDFAF5;
+  --text: #1C1C1A;
+  --muted: #6B6B5E;
+  --border: #E8E0D0;
+  --sage-light: #A8C090;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--warm-white);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.wordmark {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--deep);
+  letter-spacing: 0.02em;
+}
+.wordmark span { color: var(--sage); }
+.nav-cta {
+  background: var(--terra);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.88; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--deep);
+  color: white;
+  padding: 110px 48px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 60%, rgba(107,124,94,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 30%, rgba(196,114,74,0.18) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content { position: relative; max-width: 720px; margin: 0 auto; }
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.65);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 26px;
+  color: white;
+}
+.hero h1 em { color: var(--sage-light); font-style: italic; }
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.72);
+  max-width: 580px;
+  margin: 0 auto 44px;
+}
+.hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--terra);
+  color: white;
+  border: none;
+  padding: 15px 36px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.72);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 15px 36px;
+  border-radius: 100px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.55); }
+
+/* ── STAT BAR ── */
+.stat-bar {
+  background: var(--sage);
+  padding: 30px 48px;
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; color: white; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+}
+.stat-label { font-size: 12px; opacity: 0.78; margin-top: 5px; max-width: 160px; line-height: 1.4; }
+
+/* ── UTILITY ── */
+.section-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 14px;
+  display: block;
+}
+.section-tag.light { color: rgba(255,255,255,0.45); }
+
+h2.heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  color: var(--deep);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+h2.heading em { font-style: italic; color: var(--sage); }
+h2.heading.light { color: white; }
+h2.heading.light em { color: var(--sage-light); }
+
+p.lead {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+p.lead.light { color: rgba(255,255,255,0.72); }
+p.body-text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* ── PROBLEM SECTION ── */
+.problem-section {
+  background: var(--cream);
+  padding: 88px 48px;
+}
+.problem-inner { max-width: 860px; margin: 0 auto; }
+.quote-block {
+  border-left: 3px solid var(--sage);
+  padding: 4px 0 4px 28px;
+  margin: 36px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--deep);
+  line-height: 1.55;
+}
+.quote-attr {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--muted);
+  margin-top: 10px;
+  display: block;
+}
+
+/* ── PILLARS ── */
+.pillars-section { padding: 88px 48px; max-width: 960px; margin: 0 auto; }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+}
+.pillar {
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 36px 28px;
+  transition: transform 0.2s;
+}
+.pillar:hover { transform: translateY(-3px); }
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+.pillar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: var(--deep);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.pillar p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ── GLOBAL WISDOM ── */
+.wisdom-section {
+  background: var(--deep);
+  padding: 88px 48px;
+}
+.wisdom-inner { max-width: 960px; margin: 0 auto; }
+.wisdom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+.wisdom-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 26px;
+  transition: background 0.2s;
+}
+.wisdom-card:hover { background: rgba(255,255,255,0.09); }
+.origin {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 8px;
+  display: block;
+}
+.wisdom-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: white;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.wisdom-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.62);
+}
+.wisdom-note {
+  margin-top: 36px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.32);
+  font-style: italic;
+  text-align: center;
+}
+.wisdom-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin: 40px 0 32px;
+}
+
+/* ── NATIVE / EARLY AMERICA CALLOUT ── */
+.callout-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 0;
+}
+.callout-card {
+  background: rgba(196,114,74,0.12);
+  border: 1px solid rgba(196,114,74,0.25);
+  border-radius: 14px;
+  padding: 26px;
+}
+.callout-card .origin { color: #E8A882; }
+.callout-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: white;
+  margin-bottom: 10px;
+}
+.callout-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.62);
+}
+
+/* ── MENTOR SECTION ── */
+.mentor-section {
+  background: var(--cream);
+  padding: 88px 48px;
+}
+.mentor-inner { max-width: 860px; margin: 0 auto; }
+.match-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+.match-tag {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: var(--deep);
+  font-weight: 500;
+}
+.mentor-note {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  border-left: 2px solid var(--sage);
+  padding-left: 16px;
+  margin-top: 8px;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section { padding: 88px 48px; max-width: 860px; margin: 0 auto; }
+.steps { display: flex; flex-direction: column; gap: 28px; margin-top: 44px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--deep);
+  margin-bottom: 6px;
+}
+.step-body p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+/* ── VALUES ── */
+.values-section {
+  background: var(--cream);
+  padding: 88px 48px;
+}
+.values-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 44px;
+  text-align: left;
+}
+.val-card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+.val-card blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--deep);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.val-card cite {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+.val-card.wide { grid-column: span 2; }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--terra);
+  padding: 96px 48px;
+  text-align: center;
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  color: white;
+  max-width: 620px;
+  margin: 0 auto 18px;
+  line-height: 1.2;
+}
+.cta-section h2 em { font-style: italic; }
+.cta-section p {
+  color: rgba(255,255,255,0.82);
+  font-size: 16px;
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.cta-form {
+  display: flex;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+  justify-content: center;
+}
+.cta-input {
+  flex: 1;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  color: var(--text);
+}
+.cta-btn {
+  background: var(--deep);
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+  transition: opacity 0.2s;
+}
+.cta-btn:hover { opacity: 0.88; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep);
+  color: rgba(255,255,255,0.45);
+  padding: 48px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.footer-wordmark {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 8px;
+  display: block;
+}
+.footer-wordmark span { color: var(--sage-light); }
+.footer-tagline {
+  font-style: italic;
+  color: rgba(255,255,255,0.38);
+  margin-bottom: 20px;
+}
+.disclaimer {
+  font-size: 11px;
+  color: rgba(255,255,255,0.28);
+  max-width: 560px;
+  margin: 16px auto 0;
+  line-height: 1.6;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { padding: 14px 20px; }
+  .hero { padding: 64px 24px 56px; }
+  .stat-bar { gap: 28px; padding: 24px 20px; }
+  .problem-section,
+  .mentor-section,
+  .values-section,
+  .cta-section,
+  .wisdom-section { padding: 60px 24px; }
+  .pillars-section,
+  .how-section { padding: 60px 24px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .wisdom-grid { grid-template-columns: 1fr; }
+  .callout-row { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .val-card.wide { grid-column: span 1; }
+  .cta-form { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wordmark">The <span>Well</span></div>
+  <button class="nav-cta" onclick="document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Join the Founding Community</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">A Postpartum Support Community</div>
+    <h1>The village was real.<br><em>We're bringing it back.</em></h1>
+    <p class="hero-sub">For centuries, every culture on earth built a community around new mothers. America lost it. The Well exists to restore it — with peer mentors, facilitated support groups, and verified resources rooted in the world's oldest wisdom.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Join as a Founding Member</button>
+      <button class="btn-ghost" onclick="document.querySelector('.problem-section').scrollIntoView({behavior:'smooth'})">Learn the Story</button>
+    </div>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <span class="stat-num">6 wks</span>
+    <div class="stat-label">Only postpartum checkup most US mothers receive</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">40 days</span>
+    <div class="stat-label">Standard postpartum rest in Latin American tradition</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3×</span>
+    <div class="stat-label">Higher maternal mortality for Black mothers in the US</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Last</span>
+    <div class="stat-label">US ranks last among wealthy nations in maternal outcomes</div>
+  </div>
+</div>
+
+<!-- THE PROBLEM -->
+<div class="problem-section">
+  <div class="problem-inner">
+    <span class="section-tag">What Happened</span>
+    <h2 class="heading">America used to know <em>how to do this.</em></h2>
+    <p class="lead">In colonial America, a new mother would rest for three to four weeks in what was called the "lying-in" period. Neighbors, relatives, and midwives surrounded her — unpaid, and all expecting the same care in return. Nobody called it a postpartum support program. It was just what a community did.</p>
+
+    <div class="quote-block">
+      "The era of social childbirth, with its volunteer woman-to-woman help, passed with the disappearance of the American frontier."
+      <span class="quote-attr">— Historians Richard and Dorothy Wertz, documenting the end of the lying-in period, late 1800s</span>
+    </div>
+
+    <p class="body-text">When the frontier closed in the late 1800s, extended families dispersed across growing cities. Neighbors became strangers. And as birth moved from homes into hospitals in the early 20th century, the lying-in period simply ended — not replaced, not modernized. It disappeared, and nothing took its place.</p>
+    <p class="body-text">For Native American communities, the loss was even more abrupt. As documented by <em>Cultural Survival Quarterly</em>, the Bureau of Indian Affairs relocated births from homes and communities to hospitals beginning in the 1920s. By 1955, the Indian Health Service completed that medicalization — severing traditions not through cultural shift, but through policy.</p>
+    <p class="body-text">What we have today — a single 6-week checkup — is not a medical design. It is a historical accident. The Well is not a new idea. It is a very old one, remembered.</p>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<div class="pillars-section">
+  <span class="section-tag">What The Well Offers</span>
+  <h2 class="heading">Three things every new mother<br><em>has always needed.</em></h2>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-icon">🌿</div>
+      <h3>Peer Support Groups</h3>
+      <p>Small, facilitated circles of women in the same season of life — meeting virtually or in person. Structured with care and led with intention. Not a forum. Not a chat thread. A circle, the way communities have always gathered.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🤝</div>
+      <h3>Mentor Matching</h3>
+      <p>Paired with an experienced mother who has walked your exact path — whether that's breastfeeding, single parenting, military life, loss, or postpartum depression. Someone who came through it and came back for you.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">📖</div>
+      <h3>Verified Resources</h3>
+      <p>Bite-sized, human, and sourced only from peer-reviewed research and documented cultural tradition. No algorithms. No influencers. No invented sources. Just truth, made accessible to real mothers in real moments.</p>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL WISDOM -->
+<div class="wisdom-section">
+  <div class="wisdom-inner">
+    <span class="section-tag light">The World Has Always Known</span>
+    <h2 class="heading light">What every culture <em>built around</em> new mothers</h2>
+    <p class="lead light">Every tradition below is drawn from peer-reviewed research and documented cultural practice. This is not romanticization — it is evidence of what humans have always understood about the postpartum period.</p>
+
+    <div class="wisdom-grid">
+      <div class="wisdom-card">
+        <span class="origin">Nigeria — Igbo People</span>
+        <h4>Omugwo</h4>
+        <p>A mother or mother-in-law moves into the home after birth to manage childcare and household responsibilities while passing down traditional knowledge and care to the new mother. Documented in NCBI peer-reviewed cultural studies.</p>
+      </div>
+      <div class="wisdom-card">
+        <span class="origin">Mali — Tumbuka People</span>
+        <h4>Kulawa Kunzi</h4>
+        <p>A 40-day rest period during which the new mother is attended exclusively by older women in the community — protected, nourished, and restored. Documented in African indigenous postpartum research.</p>
+      </div>
+      <div class="wisdom-card">
+        <span class="origin">China — 2,000-Year Tradition</span>
+        <h4>Zuo Yue Zi — "Sitting the Month"</h4>
+        <p>30 days of communally-organized rest and nourishment. Research published in PMC links this structured recovery period to measurably lower rates of postpartum depression and anxiety symptoms.</p>
+      </div>
+      <div class="wisdom-card">
+        <span class="origin">Latin America</span>
+        <h4>La Cuarentena — "The 40 Days"</h4>
+        <p>Female family members take over all household responsibilities while the new mother rests, heals, and bonds with her baby for 40 days after birth. Cross-cultural research confirms positive maternal outcomes.</p>
+      </div>
+      <div class="wisdom-card">
+        <span class="origin">South Korea</span>
+        <h4>Sanhu Joriwon</h4>
+        <p>Specialized postpartum recovery centers where new mothers receive professional support, structured rest, and community care in the early weeks — a nationally recognized and widely used practice.</p>
+      </div>
+      <div class="wisdom-card">
+        <span class="origin">Netherlands & Belgium</span>
+        <h4>Kraamzorg — Maternity Care at Home</h4>
+        <p>New mothers receive a trained maternity nurse for a minimum of 24 hours within 8 days of discharge. Postpartum planning begins around 34 weeks of pregnancy — before the baby arrives.</p>
+      </div>
+    </div>
+
+    <hr class="wisdom-divider">
+
+    <div class="callout-row">
+      <div class="callout-card">
+        <span class="origin">Native American Peoples — Pre-1920s</span>
+        <h4>Communal Birthing & Recovery</h4>
+        <p>For centuries, Native American nations upheld structured postpartum traditions — community-supported recovery, fresh nourishing food, spiritual ritual marking the transition to motherhood, and extended family care of the newborn. In the 1920s, the Bureau of Indian Affairs relocated births to hospitals by policy, severing these traditions. Indigenous communities are actively working to reclaim them. (Source: Cultural Survival Quarterly; PMC, 2022)</p>
+      </div>
+      <div class="callout-card">
+        <span class="origin">Colonial America — Pre-1880s</span>
+        <h4>The Lying-In Period</h4>
+        <p>Three to four weeks of community-supported rest, attended by neighbors and midwives who expected the same care in return when their time came. Colonial midwives provided medical, emotional, and spiritual support across the full postpartum period. This was not extraordinary — it was standard. It ended not by choice but by the closing of the frontier and the rise of the industrial city. (Source: Ahma & Co., documented from historians Richard and Dorothy Wertz)</p>
+      </div>
+    </div>
+
+    <p class="wisdom-note">All traditions sourced from peer-reviewed research, NCBI publications, Cultural Survival Quarterly, and documented cultural studies. The Well does not claim cultural ownership of any tradition — we honor them as evidence of universal human wisdom.</p>
+  </div>
+</div>
+
+<!-- MENTOR MATCHING -->
+<div class="mentor-section">
+  <div class="mentor-inner">
+    <span class="section-tag">Mentor Matching</span>
+    <h2 class="heading">Someone who has walked <em>your exact path.</em></h2>
+    <p class="lead">Peer mentoring programs for new mothers are clinically validated — they reduce postpartum psychological distress and increase confidence and connection. Research published in PMC (2022) confirms that effective matching accounts for shared life circumstances, parenting values, and specific experiences — not just age or location.</p>
+    <p class="body-text">At The Well, you tell us where you are. We find someone who has been there.</p>
+
+    <div class="match-tags">
+      <div class="match-tag">Breastfeeding support</div>
+      <div class="match-tag">Single motherhood</div>
+      <div class="match-tag">Military spouse</div>
+      <div class="match-tag">Working mother</div>
+      <div class="match-tag">Postpartum depression</div>
+      <div class="match-tag">Loss &amp; grief</div>
+      <div class="match-tag">NICU experience</div>
+      <div class="match-tag">Adoption</div>
+      <div class="match-tag">First-time mother</div>
+      <div class="match-tag">Multiples</div>
+      <div class="match-tag">Teen motherhood</div>
+      <div class="match-tag">Faith-based support</div>
+      <div class="match-tag">Pregnancy after loss</div>
+      <div class="match-tag">C-section recovery</div>
+    </div>
+
+    <p class="mentor-note">Matching methodology grounded in: "Strengthening Peer Mentoring Relationships for New Mothers: A Qualitative Analysis" — PMC, 2022</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <span class="section-tag">How It Works</span>
+  <h2 class="heading">Simple, <em>by design.</em></h2>
+  <p class="lead">Technology should feel like sitting with a friend, not navigating a system. Every step is designed to require as little of you as possible — because you are already doing the hardest thing.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Tell us where you are</h4>
+        <p>A short, plain-language intake form helps us understand your season — how old your baby is, what kind of support you're looking for, and what your specific circumstances are. No jargon. No clinical intake. Just honest questions.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Get matched and welcomed</h4>
+        <p>You're placed in a peer support circle with women in the same season, and paired with a mentor who has walked your specific path. A real person reaches out within one week.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Show up as you are</h4>
+        <p>Monthly facilitated group sessions, an ongoing mentor relationship, and a library of verified resources — available at whatever pace your life allows. There is no performance required here.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Give it forward</h4>
+        <p>When you're ready, you become a mentor. The village sustains itself the way it always has — women caring for the women who come after them. That's not a program feature. That's a values commitment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values-section">
+  <div class="values-inner">
+    <span class="section-tag">The Foundation</span>
+    <h2 class="heading">Built on wisdom that has <em>stood the test of time.</em></h2>
+    <p class="lead">The Well draws from the best of many traditions — spiritual, clinical, cultural, and practical. We believe truth is truth, whatever tradition it comes from.</p>
+
+    <div class="values-grid">
+      <div class="val-card">
+        <blockquote>"Not all of us can do great things. But we can do small things with great love."</blockquote>
+        <cite>— Mother Teresa</cite>
+      </div>
+      <div class="val-card">
+        <blockquote>"Bear one another's burdens, and so fulfill the law of Christ."</blockquote>
+        <cite>— Galatians 6:2</cite>
+      </div>
+      <div class="val-card">
+        <blockquote>"The time is always right to do what is right."</blockquote>
+        <cite>— Dr. Martin Luther King Jr.</cite>
+      </div>
+      <div class="val-card">
+        <blockquote>"Simple can be harder than complex. But once you get there, you can move mountains."</blockquote>
+        <cite>— Steve Jobs</cite>
+      </div>
+      <div class="val-card wide">
+        <blockquote>"Many of us have mistaken selflessness for not having a self at all. You cannot pour from an empty well."</blockquote>
+        <cite>— Dr. Alison Cook, The Best of You (paraphrased)</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>The Well is looking for its <em>founding mothers.</em></h2>
+  <p>Be part of building this from the beginning. Founding members help shape the community, give feedback on the resources, and carry the vision forward — one mother at a time.</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="Your email address">
+    <button class="cta-btn">I'm In</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-wordmark">The <span>Well</span></span>
+  <div class="footer-tagline">Restoring the village, one mother at a time.</div>
+  <div>© 2026 The Well &nbsp;·&nbsp; A community for new mothers</div>
+  <div class="disclaimer">The Well is a peer support community and does not provide medical, clinical nutrition, therapeutic, or diagnostic services. All resources are for informational and community purposes only and are sourced from verified, peer-reviewed research and documented cultural practice. Please consult a qualified healthcare provider for medical concerns.</div>
+</footer>
+
+</body>
+</html>
